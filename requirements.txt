@@ -1,0 +1,2 @@
+# trapscan uses only the Python standard library (3.8+).
+# Nothing to install here; this file exists so tools that expect it don't complain.

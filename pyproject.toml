@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trapscan"
+version = "0.1.0"
+description = "See what a repository would run on your machine before you open it."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+dependencies = []
+keywords = ["security", "supply-chain", "vscode", "claude-code", "mcp", "git", "malware"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Environment :: Console",
+  "Topic :: Security",
+]
+
+[project.urls]
+Homepage = "https://github.com/kicsiafaszom6-tech/trapscan"
+
+[project.scripts]
+trapscan = "trapscan.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

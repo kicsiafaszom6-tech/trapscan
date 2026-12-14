@@ -1,0 +1,19 @@
+name: trapscan
+description: Fail the build when a change adds code that runs on folder open, agent start or install.
+branding: { icon: shield, color: red }
+inputs:
+  path:
+    description: Folder to scan
+    default: "."
+  fail-on:
+    description: high, medium, low or never
+    default: high
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        PYTHONPATH: ${{ github.action_path }}/src
+        TRAPSCAN_PATH: ${{ inputs.path }}
+        TRAPSCAN_FAIL_ON: ${{ inputs.fail-on }}
+      run: python3 -m trapscan "$TRAPSCAN_PATH" --fail-on "$TRAPSCAN_FAIL_ON" --color

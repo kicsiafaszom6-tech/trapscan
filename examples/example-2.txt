@@ -1,0 +1,24 @@
+$ trapscan https://github.com/psf/requests
+Cloning https://github.com/psf/requests with hooks, LFS filters and submodules switched off...
+
+trapscan 0.1.0  scanning requests
+
+  Nothing here runs on its own.
+  Checked 128 files: editor tasks, agent configs, git, install scripts, hidden text.
+  trapscan finds code that runs automatically; it is not an antivirus.
+
+Cloned to ./requests. Nothing in it has been opened or run.
+
+$ trapscan vscode --min high     # a real, legit repo that does use folderOpen
+
+trapscan 0.1.0  scanning vscode
+
+Runs when you open the folder in VS Code / Cursor
+   HIGH  task "watch" runs automatically on folder open
+         extensions/copilot/.vscode/tasks.json:80
+         $ [windows] if not exist node_modules pnpm install --frozen-lockfile [linux] test -d node_modules || pnpm install --frozen-lockfile [osx] test -d node_modules || pnpm install --frozen-lockfile ; npm run watch:typecheck-extension ; npm run watch:typecheck-extension-web ; npm run watch:typecheck-simulation-workbench ; npm run watch:esbuild
+         ! runs silently (terminal hidden)
+
+1 high   (22613 files checked)
+This folder runs code as soon as you open it in VS Code or Cursor. Read the lines above first.
+
